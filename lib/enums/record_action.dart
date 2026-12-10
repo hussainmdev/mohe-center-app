@@ -1,0 +1,1 @@
+enum RecordAction { edit, delete }
