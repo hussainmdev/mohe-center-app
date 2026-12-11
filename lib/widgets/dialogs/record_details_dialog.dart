@@ -3,8 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:mohe_center/enums/record_action.dart';
 import 'package:mohe_center/models/record.dart';
-import 'package:mohe_center/widgets/offscreen_record_exporter.dart';
-import 'package:mohe_center/widgets/detail_tile.dart';
+import 'package:mohe_center/widgets/dialogs/app_dialog.dart';
+import 'package:mohe_center/widgets/record_card/offscreen_record_exporter.dart';
+import 'package:mohe_center/widgets/dialogs/detail_tile.dart';
 
 class RecordDetailsDialog extends StatelessWidget {
   final AppRecord record;
@@ -31,8 +32,10 @@ class RecordDetailsDialog extends StatelessWidget {
   Future<bool?> _confirmDelete(BuildContext context) async {
     return await showDialog<bool>(
       context: context,
-      builder: (ctx) => ContentDialog(
-        title: const Text('Confirm delete'),
+      builder: (ctx) => AppDialog(
+        icon: FluentIcons.delete,
+        title: 'Confirm delete',
+        constraints: kDefaultContentDialogConstraints,
         content: const Text(
           'Are you sure you want to permanently delete this record?',
         ),
@@ -73,15 +76,12 @@ class RecordDetailsDialog extends StatelessWidget {
       context.pop();
     }
 
-    return ContentDialog(
+    return AppDialog(
       constraints: const BoxConstraints(minWidth: 360, maxWidth: 760),
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(child: Align(alignment: .centerStart, child: OffscreenRecordExporter(record: record))),
-          Align(alignment: .center, child: Text(record.clientName ?? 'Client record')),
-          const Spacer()
-        ],
+      title: record.clientName ?? 'Client record',
+      leading: Align(
+        alignment: .centerStart,
+        child: OffscreenRecordExporter(record: record),
       ),
       content: SingleChildScrollView(
         child: LayoutBuilder(

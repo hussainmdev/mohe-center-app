@@ -42,139 +42,121 @@ class LoginScreen extends HookConsumerWidget {
 
     return ScaffoldPage(
       padding: EdgeInsets.zero,
-      content: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              accentColor.withValues(alpha: 0.18),
-              theme.scaffoldBackgroundColor,
+      backgroundColor: Colors.transparent,
+      content: Center(
+        child: Container(
+          width: 440,
+          padding: const EdgeInsets.all(32),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            color: theme.cardColor,
+            border: Border.all(
+              color: accentColor.withValues(alpha: 0.22),
+              width: 1,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: accentColor.withValues(alpha: 0.14),
+                blurRadius: 28,
+                offset: const Offset(0, 18),
+              ),
             ],
           ),
-        ),
-        child: Center(
-          child: Container(
-            width: 440,
-            padding: const EdgeInsets.all(32),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
-              color: theme.cardColor,
-              border: Border.all(
-                color: accentColor.withValues(alpha: 0.22),
-                width: 1,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 76,
+                height: 76,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [accentColor, accentColor.withValues(alpha: 0.78)],
+                  ),
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: const Center(
+                  child: Icon(FluentIcons.lock, size: 34, color: Colors.white),
+                ),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: accentColor.withValues(alpha: 0.14),
-                  blurRadius: 28,
-                  offset: const Offset(0, 18),
+              const SizedBox(height: 22),
+              const Text(
+                'Mohe Center',
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Enter your password to sign in',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 16, color: const Color(0xFF475569)),
+              ),
+              const SizedBox(height: 22),
+              TextBox(
+                textDirection: TextDirection.ltr,
+                placeholder: 'Password',
+                obscureText: true,
+                onChanged: (value) {
+                  ref.read(authFormStateProvider.notifier).onChange(value);
+                },
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) {
+                  ref.read(authFormStateProvider.notifier).login();
+                },
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
                 ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [accentColor, accentColor.withValues(alpha: 0.78)],
+                decoration: WidgetStatePropertyAll(
+                  BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    color: theme.scaffoldBackgroundColor,
+                    border: Border.all(
+                      color: accentColor.withValues(alpha: 0.15),
                     ),
-                    borderRadius: BorderRadius.circular(22),
                   ),
-                  child: const Center(
-                    child: Icon(
-                      FluentIcons.lock,
-                      size: 34,
-                      color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 14),
+              if (passwordError != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    passwordError,
+                    style: TextStyle(color: Colors.red),
+                  ),
+                ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 52, minWidth: 180),
+                child: FilledButton(
+                  style: ButtonStyle(
+                    padding: const WidgetStatePropertyAll(
+                      EdgeInsets.symmetric(horizontal: 20, vertical: 15),
                     ),
-                  ),
-                ),
-                const SizedBox(height: 22),
-                const Text(
-                  'Mohe Center',
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Enter your password to sign in',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: const Color(0xFF475569),
-                  ),
-                ),
-                const SizedBox(height: 22),
-                TextBox(
-                  textDirection: TextDirection.ltr,
-                  placeholder: 'Password',
-                  obscureText: true,
-                  onChanged: (value) {
-                    ref.read(authFormStateProvider.notifier).onChange(value);
-                  },
-                  textInputAction: TextInputAction.done,
-                  onSubmitted: (_) {
-                    ref.read(authFormStateProvider.notifier).login();
-                  },
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: WidgetStatePropertyAll(
-                    BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      color: theme.scaffoldBackgroundColor,
-                      border: Border.all(
-                        color: accentColor.withValues(alpha: 0.15),
+                    shape: WidgetStatePropertyAll(
+                      RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                   ),
+                  onPressed: isLoading
+                      ? null
+                      : () {
+                          ref.read(authFormStateProvider.notifier).login();
+                        },
+                  child: isLoading
+                      ? const SizedBox(
+                          height: 22,
+                          width: 22,
+                          child: Padding(
+                            padding: EdgeInsets.all(2),
+                            child: ProgressRing(),
+                          ),
+                        )
+                      : const Text('Sign in'),
                 ),
-                const SizedBox(height: 14),
-                if (passwordError != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Text(
-                      passwordError,
-                      style: TextStyle(color: Colors.red),
-                    ),
-                  ),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 52, minWidth: 180),
-                  child: FilledButton(
-                    style: ButtonStyle(
-                      padding: const WidgetStatePropertyAll(
-                        EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                      ),
-                      shape: WidgetStatePropertyAll(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                      ),
-                    ),
-                    onPressed: isLoading
-                        ? null
-                        : () {
-                            ref.read(authFormStateProvider.notifier).login();
-                          },
-                    child: isLoading
-                        ? const SizedBox(
-                            height: 22,
-                            width: 22,
-                            child: Padding(
-                              padding: EdgeInsets.all(2),
-                              child: ProgressRing(),
-                            ),
-                          )
-                        : const Text('Sign in'),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

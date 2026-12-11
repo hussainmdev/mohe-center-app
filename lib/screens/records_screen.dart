@@ -3,8 +3,8 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mohe_center/models/record.dart';
 import 'package:mohe_center/providers/records_provider.dart';
 import 'package:mohe_center/screens/app_screen.dart';
-import 'package:mohe_center/widgets/add_record_dialog.dart';
-import 'package:mohe_center/widgets/records_table.dart';
+import 'package:mohe_center/widgets/dialogs/add_record_dialog.dart';
+import 'package:mohe_center/widgets/table/records_table.dart';
 
 class RecordsScreen extends ConsumerWidget {
   const RecordsScreen({super.key});
@@ -59,13 +59,14 @@ class RecordsScreen extends ConsumerWidget {
     }
 
     return AppScreen(
+      title: 'مركز مهيمن لصيانة الموبايل',
       buttonTitle: 'Add new record',
       onButtonPressed: () async {
         if (!context.mounted) return;
         final record = await showAddRecordDialog(context);
         if (record != null) addRecord(record);
       },
-      searchFieldHint: 'Search by customer',
+      searchFieldHint: 'Search...',
       table: RecordsTable(
         records: records,
         onDelete: onDelete,

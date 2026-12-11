@@ -1,4 +1,5 @@
 import 'package:fluent_ui/fluent_ui.dart';
+import 'package:mohe_center/config/app_theme.dart';
 
 class DateBoxTile extends StatelessWidget {
   const DateBoxTile({
@@ -23,13 +24,9 @@ class DateBoxTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           width: 100,
           decoration: BoxDecoration(
-            color: isHovered
-                ? theme.resources.subtleFillColorSecondary
-                : theme.resources.controlFillColorDefault,
-            borderRadius: BorderRadius.circular(6),
-            border: Border.all(
-              color: theme.resources.controlStrokeColorDefault,
-            ),
+            color: isHovered ? AppColors.rowStriped : Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppColors.tableDivider),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

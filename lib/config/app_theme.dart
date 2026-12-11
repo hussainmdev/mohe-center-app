@@ -9,25 +9,41 @@ class AppSpacing {
   static const double xl = 32;
 }
 
+abstract final class AppColors {
+  static const Color navy = Color(0xFF0A1B5C);
+  static const Color blue = Color(0xFF1D5BE0);
+  static const Color panel = Color(0xFFF1F5FF);
+  static const Color tableHeader = Color(0xFFBCCFFF);
+  static const Color tableDivider = Color(0xFFA9BDEB);
+  static const Color row = Color(0xFFF2F5FF);
+  static const Color rowStriped = Color(0xFFE2EAFF);
+  static const Color rowBorder = Color(0xFFD6E0FA);
+  static const Color rowHover = Color(0xFFCFDCFF);
+
+  static const LinearGradient headerGradient = LinearGradient(
+    colors: [Color(0xFF3F7BEA), Color(0xFF04247F), Color(0xFF1F55E0)],
+  );
+}
+
 abstract final class AppTheme {
-  static const Color _brand = Color(0xFF6D5AEF);
+  static const Color _brand = Color(0xFF1D5BE0);
   static const Color _brandSoft = Color(0xFF9E8DFF);
-  static const Color _surface = Color(0xFFF6F5FF);
-  static const Color _surfaceAlt = Color(0xFFF0EBFF);
-  static const Color _text = Color(0xFF1F1C33);
-  static const Color _muted = Color(0xFF5F5A7B);
-  static const Color _border = Color(0xFFE1DCF9);
+  static const Color _surface = Color(0xFFF1F5FF);
+  static const Color _surfaceAlt = Color(0xFFE2EAFF);
+  static const Color _text = Color(0xFF0A1B5C);
+  static const Color _muted = Color(0xFF4A5A8A);
+  static const Color _border = Color(0xFFD6E0FA);
 
   static final FluentThemeData light = FluentThemeData(
     brightness: Brightness.light,
     accentColor: AccentColor('normal', const {
-      'darkest': Color(0xFF352578),
-      'darker': Color(0xFF4C3BB3),
-      'dark': Color(0xFF5D4BD8),
+      'darkest': Color(0xFF04165A),
+      'darker': Color(0xFF0A2A8C),
+      'dark': Color(0xFF1443B8),
       'normal': _brand,
-      'light': Color(0xFF9A8BFF),
-      'lighter': Color(0xFFB9B1FF),
-      'lightest': Color(0xFFEDE9FF),
+      'light': Color(0xFF4C86F5),
+      'lighter': Color(0xFF8FB2FA),
+      'lightest': Color(0xFFE2EAFF),
     }),
     scaffoldBackgroundColor: _surface,
     cardColor: Colors.white,
@@ -58,7 +74,7 @@ abstract final class AppTheme {
         );
       }),
       selectedIconColor: const WidgetStatePropertyAll(Colors.white),
-      unselectedIconColor: const WidgetStatePropertyAll(Color(0xFFEDE9FF)),
+      unselectedIconColor: const WidgetStatePropertyAll(Color(0xFFE2EAFF)),
     ),
   );
 

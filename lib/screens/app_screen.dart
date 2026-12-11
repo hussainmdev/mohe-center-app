@@ -1,8 +1,14 @@
 import 'package:fluent_ui/fluent_ui.dart';
+import 'package:mohe_center/config/app_theme.dart';
+import 'package:mohe_center/widgets/header/header_add_button.dart';
+import 'package:mohe_center/widgets/header/header_search_box.dart';
+import 'package:mohe_center/widgets/header/header_title.dart';
+import 'package:mohe_center/widgets/window/window_frame.dart';
 
 class AppScreen extends StatelessWidget {
   const AppScreen({
     super.key,
+    required this.title,
     required this.buttonTitle,
     required this.onButtonPressed,
     required this.searchFieldHint,
@@ -10,6 +16,7 @@ class AppScreen extends StatelessWidget {
     required this.table,
   });
 
+  final String title;
   final String buttonTitle;
   final void Function() onButtonPressed;
   final void Function(String query) onSearchChanged;
@@ -18,114 +25,74 @@ class AppScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = FluentTheme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final sidebarBlue = const Color(0xFF0E2F5E);
-    final sidebarLight = const Color(0xFF1B4B8B);
-    final panelFill = isDark ? const Color(0xFF171D2D) : theme.cardColor;
-    final borderSoft = isDark ? const Color(0xFF2F3B58) : const Color(0xFFE1DCF9);
-    final searchFill = Colors.white.withValues(alpha: 0.08);
-    final searchBorder = Colors.white.withValues(alpha: 0.2);
-    final addButtonBg = const Color(0xFFF2F7FF);
-    final addButtonText = sidebarBlue;
-
     return ScaffoldPage(
       padding: EdgeInsets.zero,
-    content: DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24.0, 20.0, 24.0, 24.0),
+      backgroundColor: Colors.transparent,
+      content: Padding(
+        padding: const EdgeInsets.fromLTRB(
+          12,
+          WindowFrame.titleBarHeight + 8,
+          12,
+          14,
+        ),
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(14.0),
+              height: 92,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               decoration: BoxDecoration(
-                color: sidebarBlue,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(18.0),
-                  topRight: Radius.circular(18.0),
-                  bottomLeft: Radius.circular(18.0),
-                  bottomRight: Radius.circular(18.0),
-                ),
+                gradient: AppColors.headerGradient,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.45)),
                 boxShadow: [
                   BoxShadow(
-                    color: sidebarBlue.withValues(alpha: 0.28),
+                    color: AppColors.navy.withValues(alpha: 0.25),
                     blurRadius: 18,
                     offset: const Offset(0, 8),
                   ),
                 ],
               ),
               child: Row(
+                spacing: 16,
                 children: [
                   Expanded(
-                    child: TextBox(
-                      placeholder: searchFieldHint,
-                      placeholderStyle: const TextStyle(color: Color(0xFFEAF3FF)),
-                      prefix: const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Icon(FluentIcons.search, color: Color(0xFFEAF3FF)),
-                      ),
-                      decoration: WidgetStatePropertyAll(
-                        BoxDecoration(
-                          color: searchFill,
-                          borderRadius: BorderRadius.circular(12.0),
-                          border: Border.all(color: searchBorder),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: SizedBox(
+                        width: 360,
+                        height: 50,
+                        child: HeaderSearchBox(
+                          hint: searchFieldHint,
+                          onChanged: onSearchChanged,
                         ),
                       ),
-                      onChanged: onSearchChanged,
                     ),
                   ),
-                  const SizedBox(width: 16.0),
-                  FilledButton(
-                    style: ButtonStyle(
-                      padding: const WidgetStatePropertyAll(
-                        EdgeInsets.symmetric(horizontal: 18.0, vertical: 14.0),
+                  HeaderTitle(title: title),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: HeaderAddButton(
+                        title: buttonTitle,
+                        onPressed: onButtonPressed,
                       ),
-                      shape: WidgetStatePropertyAll(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.0),
-                        ),
-                      ),
-                      backgroundColor: WidgetStatePropertyAll(addButtonBg),
-                      foregroundColor: WidgetStatePropertyAll(addButtonText),
-                      shadowColor: WidgetStatePropertyAll(sidebarLight.withValues(alpha: 0.18)),
-                    ),
-                    onPressed: onButtonPressed,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          buttonTitle,
-                          style: const TextStyle(
-                            color: Color(0xFF0E2F5E),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(width: 8.0),
-                        const Icon(FluentIcons.add, color: Color(0xFF0E2F5E)),
-                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 16.0),
+            const SizedBox(height: 4),
             Expanded(
               child: Container(
-                padding: EdgeInsets.zero,
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: panelFill,
-                  borderRadius: BorderRadius.circular(18.0),
-                  border: Border.all(
-                    color: borderSoft,
-                    width: 1,
-                  ),
+                  color: Colors.white.withValues(alpha: 0.5),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: Colors.white),
                   boxShadow: [
                     BoxShadow(
-                      color: sidebarBlue.withValues(alpha: isDark ? 0.12 : 0.06),
-                      blurRadius: 12,
+                      color: AppColors.blue.withValues(alpha: 0.14),
+                      blurRadius: 18,
                       offset: const Offset(0, 6),
                     ),
                   ],
@@ -136,7 +103,6 @@ class AppScreen extends StatelessWidget {
           ],
         ),
       ),
-    ),
     );
   }
 }

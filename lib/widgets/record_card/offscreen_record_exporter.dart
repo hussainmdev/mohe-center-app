@@ -5,7 +5,7 @@ import 'package:fluent_ui/fluent_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:mohe_center/models/record.dart';
-import 'package:mohe_center/widgets/record_card.dart';
+import 'package:mohe_center/widgets/record_card/record_card.dart';
 import 'package:share_plus/share_plus.dart';
 
 class OffscreenRecordExporter extends HookWidget {

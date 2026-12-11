@@ -1,4 +1,5 @@
 import 'package:fluent_ui/fluent_ui.dart';
+import 'package:mohe_center/config/app_theme.dart';
 
 class DetailTile extends StatelessWidget {
   final IconData icon;
@@ -36,12 +37,9 @@ class DetailTile extends StatelessWidget {
       width: .infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: theme.cardColor,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(
-          color: theme.resources.dividerStrokeColorDefault,
-          width: 0.8,
-        ),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppColors.rowBorder),
       ),
       child: Column(
         crossAxisAlignment: .stretch,

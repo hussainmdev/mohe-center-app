@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:mohe_center/widgets/record_card/record_info_row.dart';
 
 class RecordCard extends StatelessWidget {
   final String customerName;
@@ -56,80 +57,45 @@ class RecordCard extends StatelessWidget {
             const SizedBox(height: 8),
 
             // Rows of Information
-            _buildInfoRow(
+            RecordInfoRow(
               icon: Icons.person_outline,
               label: 'الاسم',
               value: customerName,
             ),
             const SizedBox(height: 5),
-            _buildInfoRow(
+            RecordInfoRow(
               icon: Icons.settings_outlined,
               label: 'الخدمة',
               value: serviceName,
             ),
             if (details != null && details!.isNotEmpty) ...[
               const SizedBox(height: 5),
-              _buildInfoRow(
+              RecordInfoRow(
                 icon: Icons.description_outlined,
                 label: 'تفاصيل',
                 value: details!,
               ),
             ],
             const SizedBox(height: 5),
-            _buildInfoRow(
+            RecordInfoRow(
               icon: Icons.phone_android_outlined,
               label: 'موديل الجهاز',
               value: deviceModel,
             ),
             const SizedBox(height: 5),
-            _buildInfoRow(
+            RecordInfoRow(
               icon: Icons.payment_outlined,
               label: 'السعر',
               value: price,
             ),
             const SizedBox(height: 5),
-            _buildInfoRow(
+            RecordInfoRow(
               icon: Icons.calendar_today_outlined,
               label: 'التاريخ',
               value: DateFormat('yyyy/MM/dd').format(date),
             ),
           ],
         ),
-      ),
-    );
-  }
-  Widget _buildInfoRow({
-    required IconData icon,
-    required String label,
-    required String value,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Wrap(
-        spacing: 4,
-        runSpacing: 4,
-        children: [
-          Icon(icon, color: Colors.brown.shade400, size: 24),
-          Text(
-            "$label: ",
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Colors.brown.shade700,
-            ),
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.black87,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
       ),
     );
   }
