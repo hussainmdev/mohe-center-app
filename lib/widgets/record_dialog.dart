@@ -67,9 +67,8 @@ class RecordDetailsDialog extends StatelessWidget {
 
     void delete() async {
       final confirmed = await _confirmDelete(context);
-      if (confirmed == true) {
-        onDelete(record.id);
-      }
+      if (confirmed != true) return;
+      onDelete(record.id);
       if (!context.mounted) return;
       context.pop();
     }
