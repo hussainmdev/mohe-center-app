@@ -1,5 +1,5 @@
 #define MyAppName "Mohe Center"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.3.0"
 #define MyAppPublisher "hussainm.dev"
 #define MyAppExeName "mohe_center.exe"
 #define ReleaseDir "build\windows\x64\runner\Release"
